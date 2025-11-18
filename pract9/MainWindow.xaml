@@ -1,0 +1,46 @@
+﻿<Window x:Class="pract9.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pract9"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition />
+            <RowDefinition Height="125"/>
+        </Grid.RowDefinitions>
+        <Menu Height="25">
+            <MenuItem x:Name="miActions" Header="Действия" Click="miActions_Click" ToolTip="Действия, не связанные с расчетом по заданию" Height="25">
+                <MenuItem x:Name="miInfo" Header="О программе" Click="miInfo_Click"/>
+                <Separator></Separator>
+                <MenuItem x:Name="miExit" Header="Выход" Click="miExit_Click"></MenuItem>
+            </MenuItem>
+        </Menu>
+        <GroupBox Header="Числа в коллекции" Grid.Row="1">
+            <ListBox x:Name="lstNumbers" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+
+        </GroupBox>
+        <GroupBox Header="Работа с числами" Grid.Row="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Label Content="Введите число:" HorizontalAlignment="Center" Height="25" VerticalAlignment="Center" Width="100"/>
+                <TextBox x:Name="tbNumber" HorizontalAlignment="Center" Height="50" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                <Button x:Name="btnAdd" Grid.Column="1" Content="Добавить &#xD;&#xA;число" HorizontalAlignment="Center" Height="50" Grid.Row="1" VerticalAlignment="Center" Width="100" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Click="btnAdd_Click"/>
+                <Button x:Name="btnCalculate" Grid.Column="2" Content="Вычислить&#xD;&#xA;среднее" HorizontalAlignment="Center" Height="50" Grid.Row="1" VerticalAlignment="Center" Width="100" Click="btnCalculate_Click"/>
+                <Button x:Name="btnClear" Grid.Column="3" Content="Очистить&#xD;&#xA;значения" HorizontalAlignment="Center" Height="50" Grid.Row="1" VerticalAlignment="Center" Width="100" Click="btnClear_Click"/>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
